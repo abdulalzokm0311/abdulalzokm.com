@@ -1,41 +1,49 @@
-import Link from "next/link";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 
-import { Icon } from "@/components/Icon";
+const sans = Source_Sans_3({ subsets: ["latin"], weight: ["400", "700"] });
+const serif = Source_Serif_4({ subsets: ["latin"], weight: ["600"] });
 
 export const metadata = {
   title: "Not found",
 };
 
+/* The rest of the site is static HTML in /public, so this is the only page
+   React still renders. Styled inline to match it rather than the old theme. */
 export default function NotFound() {
   return (
-    <section className="shell py-24">
-      <div className="rounded-block bg-surface px-6 py-20 text-center">
-        <p className="eyebrow text-accent">Error 404</p>
-
-        <h1 className="text-section mx-auto mt-5 max-w-lg text-balance">
-          This page does not exist.
+    <main
+      className={sans.className}
+      style={{
+        position: "fixed",
+        inset: 0,
+        display: "grid",
+        placeItems: "center",
+        padding: "16px",
+        background: "#f4f9fe",
+        color: "#1f2230",
+      }}
+    >
+      <div style={{ maxWidth: "28rem" }}>
+        <h1
+          className={serif.className}
+          style={{
+            margin: 0,
+            fontWeight: 600,
+            fontSize: "2rem",
+            lineHeight: 1.2,
+          }}
+        >
+          This page doesn&apos;t exist
         </h1>
-
-        <p className="mx-auto mt-4 max-w-md text-sm">
-          The link may be old, or the page may have moved during the rebuild.
+        <p style={{ margin: "0.8rem 0 0", color: "#4d5260", fontSize: "1.05rem", lineHeight: 1.5 }}>
+          The link may be old. Everything I&apos;ve worked on is on the home page.
         </p>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Link
-            href="/"
-            className="eyebrow inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-paper transition-colors hover:bg-accent-deep"
-          >
-            Back home
-            <Icon name="arrow" className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/projects"
-            className="eyebrow inline-flex items-center gap-2 rounded-full bg-paper px-7 py-4 text-ink transition-colors hover:text-accent"
-          >
-            See the work
-          </Link>
-        </div>
+        <p style={{ margin: "1.4rem 0 0" }}>
+          <a href="/#work" style={{ color: "#1f2230", fontWeight: 700 }}>
+            Go to the home page
+          </a>
+        </p>
       </div>
-    </section>
+    </main>
   );
 }

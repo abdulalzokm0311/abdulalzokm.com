@@ -18,7 +18,7 @@ import { site } from "@/content/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const locked = new Set<string>(LOCKED_SLUGS);
 
-  const pages = ["/", "/projects", "/about"];
+  const pages = ["/", "/about"];
 
   const studies = getAllProjects()
     .filter((project) => !locked.has(project.slug))
