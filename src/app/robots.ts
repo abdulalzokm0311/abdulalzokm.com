@@ -14,12 +14,23 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      /* The device mockup under each locked study is the one file that stays
-         public, because the card on /projects renders it. Wildcarded rather
-         than named with an extension, so re-encoding it does not quietly drop
-         it out of Google Images. A more specific Allow beats the Disallow. */
-      allow: ["/", ...LOCKED_SLUGS.map((slug) => `/projects/${slug}/device*`)],
-      disallow: ["/unlock", ...LOCKED_SLUGS.map((slug) => `/projects/${slug}`)],
+      /* The card video and poster under each locked study stay public,
+         because the home page renders them. Wildcarded rather than named with
+         an extension, so re-encoding them does not quietly drop them out.
+         A more specific Allow beats the Disallow. */
+      allow: [
+        "/",
+        ...LOCKED_SLUGS.flatMap((slug) => [
+          `/projects/${slug}/device*`,
+          `/projects/${slug}/card*`,
+        ]),
+      ],
+      disallow: [
+        "/unlock",
+        /* The raw files behind / and /about. The clean URLs are canonical. */
+        "/pages/",
+        ...LOCKED_SLUGS.map((slug) => `/projects/${slug}`),
+      ],
     },
     sitemap: new URL("/sitemap.xml", site.url).toString(),
   };

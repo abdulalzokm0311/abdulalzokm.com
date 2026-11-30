@@ -34,14 +34,15 @@ export const UNLOCK_WINDOW_MS = 30 * 60 * 1000;
 /**
  * Files under a locked study that stay public.
  *
- * The card in the case studies list shows the device mockup, and the list is
- * public, so this one file has to be reachable without the password. It is a
- * rendering of the product's splash screen, not any of the work.
+ * The home page is public and shows a card for each study: a short video
+ * (card.mp4) with a poster frame (card.jpg). Those two have to be reachable
+ * without the password, or the public home page shows broken cards. The
+ * device mockup is kept on the list from the earlier design.
  *
  * Matched on the name without its extension, so re-encoding the mockup does
  * not silently re-lock it and leave a broken card on a public page.
  */
-const PUBLIC_ASSETS = new Set(["device"]);
+const PUBLIC_ASSETS = new Set(["device", "card"]);
 
 const MESSAGE = "case-study-unlock:v1";
 

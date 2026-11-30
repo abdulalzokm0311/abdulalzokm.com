@@ -5,11 +5,6 @@ import {
   Inclusive_Sans,
 } from "next/font/google";
 
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
-import { CustomCursor } from "@/components/CustomCursor";
-import { PageTransition } from "@/components/PageTransition";
-import { RouteTransitionProvider } from "@/components/transition/RouteTransition";
 import { site } from "@/content/site";
 
 import "./globals.css";
@@ -93,26 +88,7 @@ export default function RootLayout({
       lang="en"
       className={`${averia.variable} ${inclusive.variable} ${caveat.variable}`}
     >
-      <body className="min-h-dvh bg-paper antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
-        >
-          Skip to content
-        </a>
-
-        <CustomCursor />
-
-        <RouteTransitionProvider>
-          <SiteHeader />
-
-          <main id="main" tabIndex={-1} className="outline-none">
-            <PageTransition>{children}</PageTransition>
-          </main>
-
-          <SiteFooter />
-        </RouteTransitionProvider>
-      </body>
+      <body className="min-h-dvh bg-paper antialiased">{children}</body>
     </html>
   );
 }
