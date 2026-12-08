@@ -360,6 +360,17 @@
   .case-art .veil { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(31, 34, 48, 0.08); }
   .case-art .veil svg { width: 54px; height: 42px; fill: #fff; opacity: 0.85; filter: drop-shadow(0 1px 0 rgba(31, 34, 48, 0.25)); }
 
+  /* Phones and tablets stack each card as title, picture, summary, button. */
+  @media (max-width: 59.99rem) {
+    .proj { gap: 0; }
+    .proj-text { display: contents; }
+    .proj h3 { order: 1; }
+    .proj-side { order: 2; margin-top: 1.5rem; }
+    .proj .case-sum { order: 3; margin-top: 1.5rem; }
+    .proj .stats { order: 3; }
+    .proj .pxbtn { order: 4; justify-self: start; margin-top: 2rem; }
+  }
+
   /* ---- Footer: a sunset by the lake. The top fades from the page into the
      scene's sky; a few slow idle loops keep it alive. ---- */
   .sunset { margin-top: clamp(4.5rem, 9vw, 7rem); text-align: center; }
