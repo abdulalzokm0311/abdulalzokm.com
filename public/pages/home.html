@@ -502,6 +502,9 @@
   .trait.on .trait-art { filter: none; opacity: 1; transform: none; }
   .trait.on::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 24px; height: 4px; margin-left: -12px; background: var(--teal); }
   .trait:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+  .traits.cycling .trait.on::after { animation: trait-fill var(--step, 5s) steps(6, end) both; }
+  @keyframes trait-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .trait.on::after { transform-origin: left center; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .me-right h3 { margin: -0.2rem 0 0; font-family: var(--font-head); font-weight: 400; color: var(--teal); font-size: clamp(1.5rem, 1.2rem + 0.7vw, 1.9rem); line-height: 1.2; }
   .me-right p { margin: 0.9rem 0 0; font-size: 1.1rem; line-height: 1.65; color: var(--ink-soft); max-width: 34rem; }
@@ -951,9 +954,41 @@
   const out = document.getElementById("trait-out");
   const btns = [...document.querySelectorAll(".trait")];
   const copy = [...document.querySelectorAll("template[data-t]")];
-  btns.forEach((b, i) => b.addEventListener("click", () => {
-    btns.forEach((o) => { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+  const pick = (i) => {
+    btns.forEach((o, j) => { o.classList.toggle("on", j === i); o.setAttribute("aria-pressed", j === i ? "true" : "false"); });
     out.replaceChildren(copy[i].content.cloneNode(true));
+  };
+  // Until someone picks one, step to the next trait every 5 seconds. The bar
+  // under the lit icon fills over those 5 seconds, so the change is expected.
+  // It holds while the mouse or keyboard focus is on the icons, while the
+  // section is off screen, and for anyone who asked for reduced motion. Announcements
+  // stay off while it cycles, so a screen reader is not read a new trait
+  // every 5 seconds.
+  const box = document.getElementById("about"), list = document.querySelector(".traits");
+  const STEP = 5000;
+  let cur = 0, auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let hold = false, seen = false, timer = 0;
+  function stop() { clearTimeout(timer); timer = 0; list.classList.remove("cycling"); list.style.removeProperty("--step"); }
+  function arm() {
+    stop();
+    if (!auto || hold || !seen || document.hidden) return;
+    list.style.setProperty("--step", STEP + "ms");
+    void list.offsetWidth; // restart the bar's fill from empty
+    list.classList.add("cycling");
+    timer = setTimeout(() => { cur = (cur + 1) % btns.length; pick(cur); arm(); }, STEP);
+  }
+  if (auto) {
+    out.setAttribute("aria-live", "off");
+    list.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hold = true; arm(); } });
+    list.addEventListener("pointerleave", () => { hold = list.contains(document.activeElement); arm(); });
+    list.addEventListener("focusin", () => { hold = true; arm(); });
+    list.addEventListener("focusout", (e) => { if (!list.contains(e.relatedTarget)) { hold = false; arm(); } });
+    document.addEventListener("visibilitychange", arm);
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; arm(); }, { threshold: 0.4 }).observe(box);
+  }
+  btns.forEach((b, i) => b.addEventListener("click", () => {
+    if (auto) { auto = false; stop(); out.setAttribute("aria-live", "polite"); }
+    cur = i; pick(i);
   }));
 })();
 </script>
