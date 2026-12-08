@@ -76,8 +76,8 @@
   .cover { margin: 0; border-radius: 14px; overflow: hidden; }
 
   section { padding-top: clamp(4rem, 7vw, 6rem); }
-  h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.7rem, 1.4rem + 1vw, 2.3rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.01em; }
-  h3 { font-family: var(--font-head); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 0 0 0.4rem; }
+  h2 { font-family: var(--font-read); font-weight: 600; font-size: clamp(1.7rem, 1.4rem + 1vw, 2.3rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.01em; }
+  h3 { font-family: var(--font-read); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 0 0 0.4rem; }
   main p { margin: 0 0 1rem; max-width: 60ch; color: #2c303c; }
   figure { margin: 2rem 0 0; }
   figure img { border-radius: 10px; background: #fff; border: 1px solid #e3e8f0; }
@@ -207,13 +207,21 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .side a[aria-current="true"] .cur { animation: none; } }
 
 
-  /* Any image in the study opens larger on click. */
+  /* Any image in the study opens larger on click, and can be zoomed there. */
   .zoomable { cursor: zoom-in; }
   .zoomable:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
-  .lb { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: 3.5rem 1rem 1rem; background: rgba(20, 24, 36, 0.86); cursor: zoom-out; }
-  .lb.open { display: grid; }
-  .lb img { max-width: min(96vw, 1800px); max-height: calc(100vh - 5rem); width: auto; height: auto; border-radius: 8px; background: #fff; }
-  .lb .chip { position: absolute; top: 1rem; right: 1rem; cursor: pointer; border: 0; font: inherit; font-weight: 700; }
+  .lb { position: fixed; inset: 0; z-index: 50; display: none; background: rgba(20, 24, 36, 0.9); overscroll-behavior: contain; }
+  .lb.open { display: block; }
+  .lb-stage { position: absolute; inset: 0; display: grid; place-items: center; padding: 4rem 1rem 5.25rem; overflow: hidden; touch-action: none; cursor: zoom-out; }
+  .lb img { max-width: min(96vw, 1800px); max-height: calc(100vh - 9.25rem); max-height: calc(100dvh - 9.25rem); width: auto; height: auto; border-radius: 8px; background: #fff; cursor: zoom-in; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; will-change: transform; }
+  .lb.zoomed img { cursor: grab; border-radius: 0; }
+  .lb.dragging img { cursor: grabbing; }
+  .lb .chip { cursor: pointer; border: 0; font: inherit; font-weight: 700; }
+  .lb-close { position: absolute; top: 1rem; right: 1rem; }
+  .lb-bar { position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%); display: flex; gap: 1rem; }
+  .lb-bar .chip { min-width: 2.9rem; min-height: 2.75rem; justify-content: center; }
+  .lb-bar .chip svg { width: 12px; height: 12px; }
+  .lb-bar .chip:disabled { cursor: default; color: #8a92a6; transform: none; }
 
 
   .ov { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
@@ -272,6 +280,40 @@
   @media (max-width: 60rem) { .journey { grid-template-columns: 1fr 1fr; } .journey { row-gap: 2rem; } .journey li:nth-child(2n)::after { display: none; } .ov { grid-template-columns: 1fr; } .three { grid-template-columns: 1fr; } .fnd, .fnd.alt { grid-template-columns: 1fr; } .fnd.alt .fnd-say { order: 0; } }
   @media (max-width: 40rem) { .smalls { grid-template-columns: 1fr; } .ba { grid-template-columns: 1fr; } .ba .b { max-width: 75%; } }
 
+
+  /* Content eases up into place the first time it scrolls into view. */
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--rv-d, 0s); }
+  .rv.in { opacity: 1; transform: none; }
+
+  /* Pixel buttons read as chunky 3D blocks: a dark pixel outline, a light
+     bevel along the top, and a solid side underneath. Hovering presses the
+     button halfway into that side, clicking presses it all the way. Every
+     edge is a hard step, no blur. */
+  .pxbtn, .chip, .topbar a {
+    --u: 3px; --o: #aebdd4; --h: #ffffff; --s: #e2e9f3;
+    --ring: 0 calc(-1 * var(--u)) 0 0 var(--o), calc(-1 * var(--u)) 0 0 0 var(--o), var(--u) 0 0 0 var(--o), 0 var(--u) 0 0 var(--o);
+    --bev: inset 0 var(--u) 0 0 var(--h), inset 0 calc(-1 * var(--u)) 0 0 var(--s);
+    --d1: calc(-1 * var(--u)) var(--u) 0 0 var(--o), var(--u) var(--u) 0 0 var(--o), 0 calc(2 * var(--u)) 0 0 var(--o);
+    --d2: calc(-1 * var(--u)) calc(2 * var(--u)) 0 0 var(--o), var(--u) calc(2 * var(--u)) 0 0 var(--o), 0 calc(3 * var(--u)) 0 0 var(--o);
+    box-shadow: var(--bev), var(--ring), var(--d1), var(--d2) !important;
+    transform: none !important;
+    transition: transform 0.1s steps(1, end), box-shadow 0.1s steps(1, end), background-color 0.1s steps(1, end), color 0.1s steps(1, end) !important;
+  }
+  .pxbtn { --u: 4px; --o: #0c0e15; --h: #3b3f52; --s: #14161f; }
+  .pxbtn.teal { --o: #154e53; --h: #5bb7bd; --s: #22777d; background: var(--teal) !important; color: #fff; }
+  .pxbtn.ghost { --o: #1d6a70; --h: #ffffff; --s: #d7e8e9; }
+  @media (hover: hover) {
+    .pxbtn:hover, .chip:hover, .topbar a:hover {
+      transform: translateY(var(--u)) !important;
+      box-shadow: var(--bev), var(--ring), var(--d1) !important;
+    }
+  }
+  .pxbtn:focus-visible, .chip:focus-visible, .topbar a:focus-visible { outline: 3px solid var(--teal); outline-offset: calc(3 * var(--u) + 3px); }
+  .pxbtn:active, .chip:active, .topbar a:active {
+    transform: translateY(calc(2 * var(--u))) !important;
+    box-shadow: inset 0 var(--u) 0 0 var(--s), var(--ring) !important;
+  }
+  .chip:disabled, .chip:disabled:hover, .chip:disabled:active { transform: none !important; box-shadow: var(--bev), var(--ring), var(--d1), var(--d2) !important; }
 </style>
 </head>
 <body>
@@ -477,7 +519,7 @@
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Expanded image"><button class="chip" type="button" id="lb-close">Close</button><img id="lb-img" alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Expanded image"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><button class="chip lb-close" type="button" id="lb-close">Close</button><div class="lb-bar" role="group" aria-label="Zoom"><button class="chip" type="button" id="lb-out" aria-label="Zoom out"><svg viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 3h7v1H0z"/></svg></button><button class="chip" type="button" id="lb-fit">Fit</button><button class="chip" type="button" id="lb-in" aria-label="Zoom in"><svg viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h1v3h3v1H4v3H3V4H0V3h3z"/></svg></button></div></div>
 <script>
 (() => {
   // Pixel gulls, 11 x 5, two wing frames. Each one keeps to an open patch of
@@ -586,19 +628,155 @@
   addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
 
 
-  // Click any image to see it larger; Esc, the button or the backdrop closes it.
-  const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img");
-  let lbFrom = null;
-  function lbOpen(img) { lbFrom = img; lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.add("open"); document.getElementById("lb-close").focus(); }
-  function lbClose() { lb.classList.remove("open"); lbImg.removeAttribute("src"); if (lbFrom) lbFrom.focus(); }
+  // Click any image to see it larger. In there, scroll, pinch, tap or the
+  // buttons zoom, and dragging moves around. Esc, Close or the backdrop exits.
+  const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbStage = document.getElementById("lb-stage");
+  const lbIn = document.getElementById("lb-in"), lbOut = document.getElementById("lb-out"), lbFit = document.getElementById("lb-fit");
+  const lbCalm = matchMedia("(prefers-reduced-motion: reduce)");
+  let lbFrom = null, z = 1, tx = 0, ty = 0;
+  const zMax = () => Math.min(8, Math.max(3, 1.5 * lbImg.naturalWidth / (lbImg.offsetWidth || 1)));
+  const zMid = () => [lbStage.clientWidth / 2, lbStage.clientHeight / 2];
+  function zClamp() {
+    const lim = (t, c, s, v) => s <= v ? 0 : Math.min(s / 2 - c, Math.max(v - s / 2 - c, t));
+    tx = lim(tx, lbImg.offsetLeft + lbImg.offsetWidth / 2, lbImg.offsetWidth * z, lbStage.clientWidth);
+    ty = lim(ty, lbImg.offsetTop + lbImg.offsetHeight / 2, lbImg.offsetHeight * z, lbStage.clientHeight);
+  }
+  function zApply(ease) {
+    lbImg.style.transition = ease && !lbCalm.matches ? "transform 0.18s ease-out" : "none";
+    lbImg.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + z + ")";
+    lb.classList.toggle("zoomed", z > 1);
+    lbOut.disabled = lbFit.disabled = z <= 1;
+    lbIn.disabled = z >= zMax() - 0.01;
+    const f = document.activeElement;
+    if (f && f.disabled) (lbIn.disabled ? lbFit : lbIn).focus();
+  }
+  function zoomAt(px, py, nz, ease) {
+    nz = Math.min(zMax(), Math.max(1, nz));
+    const cx = lbImg.offsetLeft + lbImg.offsetWidth / 2, cy = lbImg.offsetTop + lbImg.offsetHeight / 2;
+    tx = px - cx - (nz / z) * (px - cx - tx);
+    ty = py - cy - (nz / z) * (py - cy - ty);
+    z = nz;
+    if (z < 1.02) { z = 1; tx = ty = 0; }
+    zClamp(); zApply(ease);
+  }
+  function lbOpen(img) {
+    lbFrom = img; z = 1; tx = ty = 0;
+    lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+    lb.classList.add("open"); document.documentElement.style.overflow = "hidden";
+    zApply(false); document.getElementById("lb-close").focus();
+  }
+  function lbClose() {
+    lb.classList.remove("open"); lbImg.removeAttribute("src"); document.documentElement.style.overflow = "";
+    if (lbFrom) lbFrom.focus();
+  }
   document.querySelectorAll(".intro .cover img, main figure img").forEach(img => {
     img.classList.add("zoomable"); img.tabIndex = 0; img.setAttribute("role", "button");
     img.setAttribute("aria-label", "Expand image: " + img.alt);
     img.addEventListener("click", () => lbOpen(img));
     img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lbOpen(img); } });
   });
-  lb.addEventListener("click", lbClose);
-  addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("open")) lbClose(); });
+  lbImg.addEventListener("load", () => zApply(false));
+  document.getElementById("lb-close").addEventListener("click", lbClose);
+  lbIn.addEventListener("click", () => zoomAt(...zMid(), z * 1.6, true));
+  lbOut.addEventListener("click", () => zoomAt(...zMid(), z / 1.6, true));
+  lbFit.addEventListener("click", () => zoomAt(...zMid(), 1, true));
+  lbStage.addEventListener("wheel", e => {
+    e.preventDefault();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+    zoomAt(e.clientX, e.clientY, z * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)), false);
+  }, { passive: false });
+  // Safari on a Mac reports trackpad pinches as gesture events.
+  let gz = 1;
+  lbStage.addEventListener("gesturestart", e => { e.preventDefault(); gz = z; });
+  lbStage.addEventListener("gesturechange", e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, gz * e.scale, false); });
+  // One finger or the mouse: tap the image to zoom in or back out, tap the
+  // backdrop to close, drag to move around. Two fingers: pinch.
+  const pts = new Map();
+  let g = null;
+  lbStage.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    lbStage.setPointerCapture(e.pointerId);
+    if (pts.size === 1) g = { img: e.target === lbImg, x: e.clientX, y: e.clientY, tx, ty, moved: 0, pinch: false };
+    else if (pts.size === 2 && g) {
+      const [a, b] = [...pts.values()];
+      Object.assign(g, { pinch: true, d: Math.hypot(a[0] - b[0], a[1] - b[1]), mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 });
+    }
+  });
+  lbStage.addEventListener("pointermove", e => {
+    if (!g || !pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size >= 2) {
+      const [a, b] = [...pts.values()];
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      tx += mx - g.mx; ty += my - g.my;
+      zoomAt(mx, my, z * d / (g.d || d), false);
+      Object.assign(g, { d, mx, my });
+      return;
+    }
+    g.moved = Math.max(g.moved, Math.hypot(e.clientX - g.x, e.clientY - g.y));
+    if (z > 1 && g.moved > 4) {
+      lb.classList.add("dragging");
+      tx = g.tx + e.clientX - g.x; ty = g.ty + e.clientY - g.y;
+      zClamp(); zApply(false);
+    }
+  });
+  function lbUp(e, cancel) {
+    if (!pts.delete(e.pointerId) || !g) return;
+    if (pts.size === 1) {
+      const [p] = [...pts.values()];
+      Object.assign(g, { x: p[0], y: p[1], tx, ty });
+      return;
+    }
+    if (pts.size) return;
+    lb.classList.remove("dragging");
+    if (!cancel && !g.pinch && g.moved < 8) {
+      if (!g.img) lbClose();
+      else if (z > 1) zoomAt(...zMid(), 1, true);
+      else zoomAt(e.clientX, e.clientY, 2.5, true);
+    }
+    g = null;
+  }
+  lbStage.addEventListener("pointerup", e => lbUp(e, false));
+  lbStage.addEventListener("pointercancel", e => lbUp(e, true));
+  addEventListener("resize", () => { if (lb.classList.contains("open")) { zClamp(); zApply(false); } });
+  addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    const k = e.key, step = 80;
+    if (k === "Escape") lbClose();
+    else if (k === "+" || k === "=") zoomAt(...zMid(), z * 1.6, true);
+    else if (k === "-" || k === "_") zoomAt(...zMid(), z / 1.6, true);
+    else if (k === "0") zoomAt(...zMid(), 1, true);
+    else if (z > 1 && k.startsWith("Arrow")) {
+      if (k === "ArrowLeft") tx += step; if (k === "ArrowRight") tx -= step;
+      if (k === "ArrowUp") ty += step; if (k === "ArrowDown") ty -= step;
+      zClamp(); zApply(true);
+    } else return;
+    e.preventDefault();
+  });
+
+
+  // Each block in a section eases up into place the first time it enters the
+  // view. Anything already on screen when the page opens is left alone, and
+  // nothing moves for people who asked for reduced motion.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const rvIO = new IntersectionObserver((entries) => {
+      let n = 0;
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        rvIO.unobserve(el);
+        el.style.setProperty("--rv-d", Math.min(n++, 3) * 0.08 + "s");
+        el.classList.add("in");
+        el.addEventListener("transitionend", () => { el.classList.remove("rv", "in"); el.style.removeProperty("--rv-d"); }, { once: true });
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll("main section > *").forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add("rv");
+      rvIO.observe(el);
+    });
+  }
 
 
   // Final design: one recording at a time, across both flows.
@@ -631,7 +809,18 @@
 (function () {
   var cv = document.getElementById("pxwipe"), cx = cv.getContext("2d");
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var COLORS = ["#adbcdc", "#9fb0d3", "#b9c6e2"], EDGE = "#3a3f4b";
+  // Wiping into a case study uses that project's colours; everything else
+  // uses the site's own blue-grey.
+  var RBC = { c: ["#a9c4e6", "#93b3dd", "#bdd3ee", "#f4e2a4", "#ecd48a"], e: "#4a5a78" };
+  var PALS = {
+    "rbc-business-cards": RBC, "rbc-partnership-hub": RBC,
+    "westjet": { c: ["#a7bed0", "#9cc6c9", "#bccfdd", "#8fb0c4"], e: "#3d5260" },
+    "roomin": { c: ["#a6d4cc", "#8fc5bb", "#c4e3dc", "#b2d6d0"], e: "#3e5a56" }
+  };
+  var SITE = { c: ["#adbcdc", "#9fb0d3", "#b9c6e2"], e: "#3a3f4b" };
+  var COLORS = SITE.c, EDGE = SITE.e;
+  function usePal(name) { var p = PALS[name] || SITE; COLORS = p.c; EDGE = p.e; }
+  function palFor(path) { var m = /^\/projects\/([a-z-]+)/.exec(path); return m && PALS[m[1]] ? m[1] : "1"; }
   var KEY = "pxwipe-in", cells = [], S = 0, busy = false;
   function store(v) { try { v === null ? sessionStorage.removeItem(KEY) : sessionStorage.setItem(KEY, v); } catch (e) {} }
   function read() { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } }
@@ -645,7 +834,7 @@
       var dx = c * S + S / 2 - ox, dy = r * S + S / 2 - oy;
       var d = Math.sqrt(dx * dx + dy * dy) + Math.random() * S * 2.2;
       if (d > max) max = d;
-      cells.push({ x: c * S, y: r * S, d: d, k: (c * 7 + r * 13) % 3 });
+      cells.push({ x: c * S, y: r * S, d: d, k: c * 7 + r * 13 });
     }
     cells.forEach(function (o) { o.t = o.d / max; });
   }
@@ -655,7 +844,7 @@
     for (var i = 0; i < cells.length; i++) {
       var o = cells[i], on = covering ? o.t <= p : o.t > p;
       if (!on) continue;
-      cx.fillStyle = COLORS[o.k]; cx.fillRect(o.x, o.y, S, S);
+      cx.fillStyle = COLORS[o.k % COLORS.length]; cx.fillRect(o.x, o.y, S, S);
       cx.fillStyle = EDGE; cx.fillRect(o.x, o.y + S - 4, S, 4); cx.fillRect(o.x + S - 4, o.y, 4, S);
     }
   }
@@ -673,8 +862,9 @@
   function clear() { cx.clearRect(0, 0, cv.width, cv.height); cv.style.pointerEvents = "none"; busy = false; }
 
   // Arriving from another page: start covered, then clear.
-  if (!reduce && read()) {
-    store(null);
+  var arrived = read();
+  if (!reduce && arrived) {
+    store(null); usePal(arrived);
     setup(innerWidth / 2, innerHeight / 2); draw(0, false);
     run(380, false, clear);
   }
@@ -688,8 +878,9 @@
     var url = new URL(a.href, location.href);
     if (url.pathname === location.pathname) return;
     e.preventDefault(); busy = true; cv.style.pointerEvents = "auto";
+    var pal = palFor(url.pathname); usePal(pal);
     setup(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2);
-    run(340, true, function () { store("1"); location.href = a.href; });
+    run(340, true, function () { store(pal); location.href = a.href; });
   });
   // Coming back with the browser's back button can restore a covered page.
   addEventListener("pageshow", function (e) { if (e.persisted) clear(); });
