@@ -350,6 +350,36 @@
   /* Content eases up into place the first time it scrolls into view. */
   .rv { opacity: 0; transform: translateY(24px); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--rv-d, 0s); }
   .rv.in { opacity: 1; transform: none; }
+
+  /* Pixel buttons read as chunky 3D blocks: a dark pixel outline, a light
+     bevel along the top, and a solid side underneath. Hovering presses the
+     button halfway into that side, clicking presses it all the way. Every
+     edge is a hard step, no blur. */
+  .pxbtn, .chip, .topbar a {
+    --u: 3px; --o: #aebdd4; --h: #ffffff; --s: #e2e9f3;
+    --ring: 0 calc(-1 * var(--u)) 0 0 var(--o), calc(-1 * var(--u)) 0 0 0 var(--o), var(--u) 0 0 0 var(--o), 0 var(--u) 0 0 var(--o);
+    --bev: inset 0 var(--u) 0 0 var(--h), inset 0 calc(-1 * var(--u)) 0 0 var(--s);
+    --d1: calc(-1 * var(--u)) var(--u) 0 0 var(--o), var(--u) var(--u) 0 0 var(--o), 0 calc(2 * var(--u)) 0 0 var(--o);
+    --d2: calc(-1 * var(--u)) calc(2 * var(--u)) 0 0 var(--o), var(--u) calc(2 * var(--u)) 0 0 var(--o), 0 calc(3 * var(--u)) 0 0 var(--o);
+    box-shadow: var(--bev), var(--ring), var(--d1), var(--d2) !important;
+    transform: none !important;
+    transition: transform 0.1s steps(1, end), box-shadow 0.1s steps(1, end), background-color 0.1s steps(1, end), color 0.1s steps(1, end) !important;
+  }
+  .pxbtn { --u: 4px; --o: #0c0e15; --h: #3b3f52; --s: #14161f; }
+  .pxbtn.teal { --o: #154e53; --h: #5bb7bd; --s: #22777d; background: var(--teal) !important; color: #fff; }
+  .pxbtn.ghost { --o: #1d6a70; --h: #ffffff; --s: #d7e8e9; }
+  @media (hover: hover) {
+    .pxbtn:hover, .chip:hover, .topbar a:hover {
+      transform: translateY(var(--u)) !important;
+      box-shadow: var(--bev), var(--ring), var(--d1) !important;
+    }
+  }
+  .pxbtn:focus-visible, .chip:focus-visible, .topbar a:focus-visible { outline: 3px solid var(--teal); outline-offset: calc(3 * var(--u) + 3px); }
+  .pxbtn:active, .chip:active, .topbar a:active {
+    transform: translateY(calc(2 * var(--u))) !important;
+    box-shadow: inset 0 var(--u) 0 0 var(--s), var(--ring) !important;
+  }
+  .chip:disabled, .chip:disabled:hover, .chip:disabled:active { transform: none !important; box-shadow: var(--bev), var(--ring), var(--d1), var(--d2) !important; }
 </style>
 </head>
 <body>
