@@ -1041,6 +1041,26 @@
   };
   document.querySelectorAll(".dlg-btn").forEach((b) => b.addEventListener("click", () => show(k + Number(b.dataset.d))));
   boxes.forEach((b) => b.addEventListener("click", () => show(k + 1)));
+
+  // Move on to the next reference every 5 seconds. It waits while the mouse
+  // is over the references or a button has keyboard focus, while they are off
+  // screen, and for anyone who asked for reduced motion. Any manual step
+  // starts the 5 seconds again.
+  const wrap = document.querySelector(".dlg-wrap");
+  if (!wrap || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let hover = false, focus = false, seen = false, timer = 0;
+  const arm = () => {
+    clearTimeout(timer);
+    if (hover || focus || !seen || document.hidden) return;
+    timer = setTimeout(() => { show(k + 1); arm(); }, 5000);
+  };
+  wrap.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hover = true; arm(); } });
+  wrap.addEventListener("pointerleave", () => { hover = false; arm(); });
+  wrap.addEventListener("focusin", () => { focus = true; arm(); });
+  wrap.addEventListener("focusout", (e) => { if (!wrap.contains(e.relatedTarget)) { focus = false; arm(); } });
+  wrap.addEventListener("click", arm);
+  document.addEventListener("visibilitychange", arm);
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; arm(); }, { threshold: 0.5 }).observe(wrap);
 })();
 </script>
 
