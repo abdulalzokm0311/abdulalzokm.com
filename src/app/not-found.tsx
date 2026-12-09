@@ -1,7 +1,9 @@
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 
-const sans = Source_Sans_3({ subsets: ["latin"], weight: ["400", "700"] });
-const serif = Source_Serif_4({ subsets: ["latin"], weight: ["600"] });
+/* Self-hosted so the build never depends on fetching from Google Fonts,
+   which has failed builds on Vercel. Both files are variable fonts. */
+const sans = localFont({ src: "./fonts/source-sans-3-latin.woff2", weight: "200 900" });
+const serif = localFont({ src: "./fonts/source-serif-4-latin.woff2", weight: "200 900" });
 
 export const metadata = {
   title: "Not found",
@@ -21,6 +23,7 @@ export default function NotFound() {
         padding: "16px",
         background: "#f4f9fe",
         color: "#1f2230",
+        fontWeight: 400,
       }}
     >
       <div style={{ maxWidth: "28rem" }}>

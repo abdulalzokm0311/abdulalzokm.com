@@ -24,11 +24,11 @@
   --color-accent-deep: #5e0c0c;
   --color-accent-pale: #ecd9d9;
 
-  /* Typefaces, injected by next/font in src/app/layout.tsx.
-     Afacad carries every heading. Rubik carries everything else. */
-  --font-display: var(--font-averia), ui-serif, Georgia, serif;
-  --font-sans: var(--font-inclusive), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-script: var(--font-caveat), ui-rounded, cursive;
+  /* Typefaces. The old design loaded web fonts here through next/font; the
+     only React page left is the 404, which loads its own from src/app/fonts. */
+  --font-display: ui-serif, Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-script: ui-rounded, cursive;
 
   /* Corner radii. Soft, generous, consistent. */
   --radius-card: 1.5rem;
