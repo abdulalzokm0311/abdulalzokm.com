@@ -1,39 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Averia_Serif_Libre,
-  Caveat,
-  Inclusive_Sans,
-} from "next/font/google";
 
 import { site } from "@/content/site";
 
 import "./globals.css";
-
-/* Headings and the hero statement. Averia Serif Libre only ships 300/400/700;
-   the display voice here is 400, set very tight, so nothing heavier is needed. */
-const averia = Averia_Serif_Libre({
-  subsets: ["latin"],
-  weight: ["300", "400", "700"],
-  variable: "--font-averia",
-  display: "swap",
-});
-
-/* Everything else. Inclusive Sans carries body copy at 400 and the small
-   uppercase labels at 600. */
-const inclusive = Inclusive_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inclusive",
-  display: "swap",
-});
-
-/* The handwritten word in the hero, and nothing else. */
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-caveat",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -84,10 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${averia.variable} ${inclusive.variable} ${caveat.variable}`}
-    >
+    <html lang="en">
       <body className="min-h-dvh bg-paper antialiased">{children}</body>
     </html>
   );
