@@ -8,7 +8,7 @@ export const site = {
   role: "Product Designer",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdulalzokm.com",
   description:
-    "Abdul Alzokm is a Product Designer with an architecture background, blending creativity and strategy to design products people love.",
+    "Product designer in Toronto with a background in architecture. Case studies from RBC, WestJet and Roomin.",
   email: "abdulalzokm@gmail.com",
   location: "Toronto / Oakville, ON",
   intro:
