@@ -30,11 +30,20 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name}, ${site.role}`,
     description: site.description,
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Abdul Alzokm's home page: his avatar and name over a pixel art room",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name}, ${site.role}`,
     description: site.description,
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
