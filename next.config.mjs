@@ -2,7 +2,6 @@
  *  holding index.html and its assets. */
 const STUDIES = [
   "roomin", "westjet", "rbc-business-cards", "rbc-partnership-hub",
-  /* Draft: reachable by URL, not linked from the home page yet. */
   "opportunity-details",
 ];
 
