@@ -370,6 +370,11 @@
   .ba .a .slot { border-color: var(--rm); }
   .ba img[src$="tested-panel.webp"] { width: 100%; max-width: 11rem; }
   #final > .slot { margin-top: 1.4rem; }
+  #final .res { margin-top: 2.6rem; }
+  .stats { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .stats li { border-top: 3px solid var(--rm); padding-top: 0.8rem; font-size: 1rem; line-height: 1.4; color: var(--ink-soft); }
+  .stats b { display: block; font-family: var(--font-head); font-weight: 600; font-size: 2.3rem; line-height: 1.1; color: var(--rm-deep); margin-bottom: 0.3rem; }
+  @media (max-width: 40rem) { .stats { grid-template-columns: 1fr; gap: 1.1rem; } }
   #final .smalls { margin-top: 2rem; }
   .smalls .slot { border-radius: 8px; border-style: dashed; aspect-ratio: 7 / 5; overflow: visible; background: #faf3f2; }
   @media (max-width: 60rem) { .journey.five { grid-template-columns: 1fr 1fr; } .qmap, .dq, .dq.alt { grid-template-columns: 1fr; } .dq.alt > div { order: 0; } }
@@ -571,17 +576,24 @@
     <section id="final" aria-labelledby="h-final">
       <h2 id="h-final">Final design</h2>
       <figure class="rec"><video src="/projects/opportunity-details/final-full.mp4" poster="/projects/opportunity-details/final-full.jpg" width="1440" height="892" muted playsinline loop autoplay controls preload="metadata" aria-label="Screen recording of the final design: the summary, the routing tracker opening each step, the details panel and the full event history page"></video></figure>
+      <h3 class="res">How it did in testing</h3>
+      <p>The layout held up with the strategists we tested it with. These come from our seven sessions with the tested design, which the final design builds on.</p>
+      <ul class="stats">
+        <li><b>57%</b>called it cleaner or more intuitive than the current page</li>
+        <li><b>86%</b>found the routing tracker useful</li>
+        <li><b>100%</b>found the full event history useful</li>
+      </ul>
     </section>
 
     <section id="next" class="learn" aria-labelledby="h-next">
       <h2 id="h-next">Looking back</h2>
       <h3>Start from the questions</h3>
       <p>Strategists come to this page to investigate. So instead of asking what the most important data was, I asked what the first question is and what comes after it, and laid the page out in that order.</p>
-      <h3>Make the main interaction visible</h3>
-      <p>The tracker was the core idea of the page, and people didn't see that they could click it. That fix was small, and it mattered more than almost anything else.</p>
+      <h3>Understand the content first</h3>
+      <p>This was the most complex project I've worked on, and the hardest part was the content. The Key runs a lead through a lot of automated steps, and the page is full of data that only makes sense once you know what each step does. I couldn't decide where anything went until I understood it, so getting my head around the system shaped how I approached the whole design. It was a big challenge, and getting through it is what made the layout possible.</p>
       <h3>What I'd do next</h3>
       <p>Test with newer strategists, since everyone we talked to was experienced. And add a few timed tasks, so we could measure the difference against the current page instead of relying on what people said.</p>
-      <p class="note">We didn't run timed tasks, so there are no task metrics here. The counts come from our seven sessions.</p>
+      <p class="note">We didn't run timed tasks, so there are no task metrics here. The percentages come from our seven sessions.</p>
       <a class="chip back" href="/#work"><svg viewBox="0 0 6 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h1v1H4zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v2H1zM2 5h1v1H2zM3 6h1v1H3zM4 7h1v1H4z"/></svg> All projects</a>
     </section>
 
