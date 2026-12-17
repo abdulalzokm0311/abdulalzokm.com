@@ -287,6 +287,7 @@
 
 
 
+  .rec video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e3e8f0; background: #fff; }
   /* Testing themes: one bar per theme, scaled to all 7 people, so a full
      track means everyone raised it. The top finding is in the accent. */
   .themes { margin: 2.4rem 0 0; padding: clamp(1.2rem, 3vw, 2rem); background: #fff; border: 1px solid #e6e8ee; border-radius: 14px; }
@@ -449,7 +450,7 @@
     <section id="problem" aria-labelledby="h-prob">
       <h2 id="h-prob">The problem</h2>
       <p>Strategists come here to find out what happened to a loan and why. The page only shows what the system knows, so every investigation starts with piecing the story together by hand.</p>
-      <figure class="slot" style="aspect-ratio: 16 / 9"><span>Current page</span></figure>
+      <figure class="rec"><video src="/projects/opportunity-details/current.mp4" poster="/projects/opportunity-details/current.jpg" width="1440" height="888" muted playsinline loop autoplay controls preload="metadata" aria-label="Screen recording of the current Opportunity Details page: a grid of cards full of fields"></video><figcaption>The current page.</figcaption></figure>
       <ul class="issues">
         <li>The top of the page is internal IDs nobody reads.</li>
         <li>To see what happened in what order, you have to leave the page.</li>
@@ -473,7 +474,7 @@
       <h2 id="h-start">Where I started</h2>
       <p>The PM's concept set the direction. The page should explain itself, walking through each step the lead went through and why it happened.</p>
       <p>I kept that idea and changed the structure. The concept was one long scroll, so reaching the step you cared about meant reading past every step before it. Strategists usually come with one question, like why a lead was flagged as a duplicate.</p>
-      <figure class="slot" style="aspect-ratio: 16 / 9"><span>PM's concept</span></figure>
+      <figure class="rec"><video src="/projects/opportunity-details/pm-concept.mp4" poster="/projects/opportunity-details/pm-concept.jpg" width="1440" height="888" muted playsinline loop autoplay controls preload="metadata" aria-label="Screen recording of the PM's concept: every step of the lead in one long scroll"></video><figcaption>The PM's concept.</figcaption></figure>
     </section>
 
     <section id="decisions" aria-labelledby="h-dec">
@@ -492,6 +493,7 @@
           <div class="z sub" data-z="history"><span>Event history, its own page</span></div>
         </div>
       </div>
+      <figure class="rec"><video src="/projects/opportunity-details/tested.mp4" poster="/projects/opportunity-details/tested.jpg" width="1440" height="892" muted playsinline loop autoplay controls preload="metadata" aria-label="Screen recording of the design we tested: summary at the top, routing tracker on the left, step details in the middle and the details panel on the right"></video><figcaption>The design we took into testing.</figcaption></figure>
       
       <div class="dq">
         <div><h3>Built around the lead's journey</h3><p>Every lead goes through the same steps: created, checked, routed, contacted and assigned. Most investigations come down to finding the step where something went wrong. The current page grouped fields by data type, so one answer meant pulling from three or four cards. Organized by step, each answer lives in one place.</p></div>
@@ -881,6 +883,17 @@
     b.addEventListener("click", () => lightZ(b.dataset.z));
   });
   lightZ("summary");
+
+  // Recordings play only while on screen, and never on their own for
+  // people who asked for less motion.
+  {
+    const recs = document.querySelectorAll(".rec video");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) recs.forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
+    else {
+      const recIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.25 });
+      recs.forEach(v => { v.removeAttribute("autoplay"); recIO.observe(v); });
+    }
+  }
 
   // What The Key does. A lead leaves one of the sources, The Key works
   // through its steps while it holds the lead, then sends it to a banker.

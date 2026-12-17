@@ -18,6 +18,7 @@
 export const LOCKED_SLUGS = [
   "rbc-partnership-hub",
   "rbc-business-cards",
+  "opportunity-details",
 ] as const;
 
 export const UNLOCK_COOKIE = "cs_unlock";
