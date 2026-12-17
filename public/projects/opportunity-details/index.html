@@ -31,7 +31,7 @@
   :root {
     --page: #f4f9fe; --ink: #1f2230; --ink-soft: #4d5260; --teal: #2a8f96; --floor: #adbcdc; --line: #cfdaea; --px: 4px;
     --font-read: "Source Sans 3", system-ui, sans-serif; --font-head: "Source Serif 4", Georgia, serif;
-    --rm: #b0392f; --rm-deep: #6a231d; --rm-soft: #f8ebe9; --rm-rule: #e3c6c2;
+    --rm: #d72b37; --rm-deep: #8a1a23; --rm-soft: #f8ebe9; --rm-rule: #e3c6c2;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -287,6 +287,31 @@
 
 
 
+  /* What The Key does: leads come in on the left, get worked through its
+     steps, and leave for a banker. Drawn in SVG by the script below. */
+  .keyflow { margin: 2.6rem 0 0; padding: clamp(1rem, 3vw, 2rem); background: #f5f5f6; border: 1px solid #e6e8ee; border-radius: 14px; }
+  .keyflow svg { display: block; width: 100%; height: auto; }
+  .kf-wire { fill: none; stroke: #c8cbd2; stroke-width: 2; stroke-dasharray: 1 7; stroke-linecap: round; }
+  .kf-lead .o { fill: #fff; stroke: #c8cbd2; stroke-width: 2; transition: stroke 0.25s; }
+  .kf-lead .g { fill: #a3a8b3; transition: fill 0.25s; }
+  .kf-lead.hit .o { stroke: #15171c; }
+  .kf-lead.hit .g { fill: #15171c; }
+  .kf-key { fill: var(--rm); }
+  .kf-keyt { fill: #fff; font: 600 22px var(--font-read); letter-spacing: 0.01em; }
+  .kf-ring { fill: none; stroke: var(--rm); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .kf-ring.go { animation: kfp 0.9s ease-out; }
+  @keyframes kfp { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(1.5); } }
+  .kf-cap { fill: var(--ink-soft); font: 600 15px var(--font-read); }
+  .kf-bank rect { fill: #15171c; transition: fill 0.25s; }
+  .kf-bank text { fill: #fff; font: 600 17px var(--font-read); }
+  .kf-bank .g { fill: #fff; }
+  .kf-bank.hit rect { fill: var(--rm); }
+  .kf-dot { fill: #15171c; }
+  .kf-dot.out { fill: var(--rm); }
+  .kf-steps { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; }
+  .kf-steps li { padding-top: 0.6rem; border-top: 3px solid #d9dce2; font-size: 0.98rem; line-height: 1.35; color: var(--ink-soft); transition: border-color 0.2s, color 0.2s; }
+  .kf-steps li.on { border-top-color: var(--rm); color: var(--ink); }
+  @media (max-width: 40rem) { .kf-steps { grid-template-columns: 1fr 1fr; } }
   /* ---- Opportunity Details ---- */
   .todo { background: #fbe9a6; color: inherit; padding: 0 0.25em; border-radius: 3px; }
   .slot { display: grid; place-items: center; margin: 2rem 0 0; padding: 1rem; border: 2px dashed #c9a9a5; border-radius: 10px; background: #faf3f2; color: var(--rm-deep); font-size: 0.95rem; text-align: center; }
@@ -383,13 +408,22 @@
       <h2 id="h-over">The page</h2>
       <div class="ov">
         <div>
-          <p>Every time someone shows interest in a loan, the system creates a lead and runs it through a set of automated steps. It checks for duplicates, routes the lead to a team, reaches out to the client with calls and texts, and hands it to a banker.</p>
+          <p>Every time someone shows interest in a loan, a system we call The Key creates a lead and runs it through a set of automated steps. It checks for duplicates, routes the lead to a team, reaches out to the client with calls and texts, and hands it to a banker.</p>
           <p>When that goes wrong, like a client getting called after they'd already closed, Allocation Strategists open the Opportunity Details page to work out what happened.</p>
         </div>
         <div>
           <p>I led the project and owned the layout and interaction design, with help on content. I co-facilitated seven usability sessions with our researcher and helped with the synthesis.</p>
         </div>
       </div>
+      <figure class="keyflow">
+        <svg id="kf" role="img" aria-label="Incoming leads flow into The Key, which checks each one for duplicates, routes it, reaches out to the client and hands it to a banker."></svg>
+        <ol class="kf-steps" aria-hidden="true">
+          <li>Checks for duplicates</li>
+          <li>Routes it to a team</li>
+          <li>Calls and texts the client</li>
+          <li>Hands it to a banker</li>
+        </ol>
+      </figure>
     </section>
 
     <section id="problem" aria-labelledby="h-prob">
@@ -826,6 +860,103 @@
     b.addEventListener("click", () => lightZ(b.dataset.z));
   });
   lightZ("summary");
+
+  // What The Key does. A lead leaves one of the sources, The Key works
+  // through its steps while it holds the lead, then sends it to a banker.
+  // Laid out sideways on wide screens and top to bottom on phones.
+  {
+    const svg = document.getElementById("kf"), NS = "http://www.w3.org/2000/svg";
+    const steps = [...document.querySelectorAll(".kf-steps li")];
+    const calm = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 560px)");
+    const IN = 1100, HOLD = 900, OUT = 1100, EVERY = 2000; // one lead in The Key at a time
+    let G = null, toks = [], last = -1e9, live = false;
+    const ease = p => p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
+    function el(tag, a, parent) {
+      const e = document.createElementNS(NS, tag);
+      for (const k in a) e.setAttribute(k, a[k]);
+      (parent || svg).appendChild(e);
+      return e;
+    }
+    function person(g, x, y) {
+      el("circle", { cx: x, cy: y - 5, r: 5, class: "g" }, g);
+      el("path", { d: `M${x - 9} ${y + 11}a9 8 0 0 1 18 0z`, class: "g" }, g);
+    }
+    function curve(s, e, v) {
+      const m = v ? (s.y + e.y) / 2 : (s.x + e.x) / 2;
+      return v ? `M${s.x} ${s.y}C${s.x} ${m} ${e.x} ${m} ${e.x} ${e.y}` : `M${s.x} ${s.y}C${m} ${s.y} ${m} ${e.y} ${e.x} ${e.y}`;
+    }
+    function build() {
+      svg.textContent = ""; toks = [];
+      const v = narrow.matches, R = 62, bw = v ? 112 : 132, bh = 52;
+      const W = v ? 420 : 960, H = v ? 620 : 400;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const key = v ? { x: 210, y: 310 } : { x: 480, y: 200 };
+      const leads = v ? [90, 210, 330].map(x => ({ x, y: 70 })) : [80, 200, 320].map(y => ({ x: 70, y }));
+      const banks = v ? [70, 210, 350].map(x => ({ x, y: 570 })) : [80, 200, 320].map(y => ({ x: 868, y }));
+      const kin = v ? { x: key.x, y: key.y - R } : { x: key.x - R, y: key.y };
+      const kout = v ? { x: key.x, y: key.y + R } : { x: key.x + R, y: key.y };
+      const inP = leads.map(p => el("path", { class: "kf-wire", d: curve(v ? { x: p.x, y: p.y + 20 } : { x: p.x + 20, y: p.y }, kin, v) }));
+      const outP = banks.map(b => el("path", { class: "kf-wire", d: curve(kout, v ? { x: b.x, y: b.y - bh / 2 } : { x: b.x - bw / 2, y: b.y }, v) }));
+      el("text", { class: "kf-cap", x: v ? 70 : 50, y: v ? 30 : 38 }).textContent = "Incoming leads";
+      const leadG = leads.map(p => {
+        const g = el("g", { class: "kf-lead" });
+        el("circle", { cx: p.x, cy: p.y, r: 20, class: "o" }, g);
+        person(g, p.x, p.y);
+        return g;
+      });
+      const ring = el("circle", { cx: key.x, cy: key.y, r: R, class: "kf-ring" });
+      el("circle", { cx: key.x, cy: key.y, r: R, class: "kf-key" });
+      el("text", { class: "kf-keyt", x: key.x, y: key.y + 8, "text-anchor": "middle" }).textContent = "The Key";
+      const bankG = banks.map(b => {
+        const g = el("g", { class: "kf-bank" });
+        el("rect", { x: b.x - bw / 2, y: b.y - bh / 2, width: bw, height: bh, rx: 12 }, g);
+        person(g, b.x - bw / 2 + 26, b.y);
+        el("text", { x: b.x - bw / 2 + 44, y: b.y + 6 }, g).textContent = "Banker";
+        return g;
+      });
+      G = { inP, outP, leadG, bankG, ring, dots: el("g", {}) };
+      steps.forEach(s => s.classList.remove("on"));
+    }
+    function flash(g) { g.classList.add("hit"); setTimeout(() => g.classList.remove("hit"), 450); }
+    function at(path, p) { const q = path.getPointAtLength(path.getTotalLength() * ease(p)); return q; }
+    function step(i) { steps.forEach((s, k) => s.classList.toggle("on", k === i)); }
+    function frame(now) {
+      if (!live) return;
+      if (now - last >= EVERY) {
+        last = now;
+        const src = Math.floor(Math.random() * 3), dst = Math.floor(Math.random() * 3);
+        flash(G.leadG[src]);
+        toks.push({ src, dst, t0: now, dot: el("circle", { r: 7, class: "kf-dot" }, G.dots) });
+      }
+      toks = toks.filter(k => {
+        const t = now - k.t0;
+        if (t < IN) {
+          const q = at(G.inP[k.src], t / IN);
+          k.dot.setAttribute("cx", q.x); k.dot.setAttribute("cy", q.y); k.dot.style.display = "";
+        } else if (t < IN + HOLD) {
+          if (!k.held) { k.held = true; G.ring.classList.remove("go"); void G.ring.getBBox(); G.ring.classList.add("go"); }
+          k.dot.style.display = "none";
+          step(Math.min(2, Math.floor((t - IN) / (HOLD / 3))));
+        } else if (t < IN + HOLD + OUT) {
+          step(3);
+          k.dot.classList.add("out");
+          const q = at(G.outP[k.dst], (t - IN - HOLD) / OUT);
+          k.dot.setAttribute("cx", q.x); k.dot.setAttribute("cy", q.y); k.dot.style.display = "";
+        } else {
+          flash(G.bankG[k.dst]); k.dot.remove();
+          return false;
+        }
+        return true;
+      });
+      requestAnimationFrame(frame);
+    }
+    function start() { if (live || calm.matches) return; toks.forEach(k => k.dot.remove()); toks = []; live = true; last = -1e9; requestAnimationFrame(frame); }
+    function stop() { live = false; }
+    build();
+    narrow.addEventListener("change", () => { const was = live; stop(); build(); if (was) start(); });
+    const kfIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()));
+    kfIO.observe(svg);
+  }
 </script>
 
 <canvas id="pxwipe" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483000;pointer-events:none"></canvas>
