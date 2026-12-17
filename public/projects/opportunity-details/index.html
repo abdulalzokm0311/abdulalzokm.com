@@ -287,6 +287,26 @@
 
 
 
+  /* Testing themes: one bar per theme, scaled to all 7 people, so a full
+     track means everyone raised it. The top finding is in the accent. */
+  .themes { margin: 2.4rem 0 0; padding: clamp(1.2rem, 3vw, 2rem); background: #fff; border: 1px solid #e6e8ee; border-radius: 14px; }
+  .themes h3 { margin: 0; font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem); }
+  .themes .sub { margin: 0.3rem 0 1.4rem; color: var(--ink-soft); font-size: 1rem; }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  .bars li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1rem; align-items: center; }
+  .bars .lab { text-align: right; font-size: 0.98rem; line-height: 1.25; color: var(--ink); }
+  .bars .track { display: block; height: 2rem; background: #f1f0ec; border-radius: 6px; }
+  .bars .fill { display: flex; justify-content: flex-end; align-items: center; height: 100%; width: calc(var(--v) / 7 * 100%); padding-right: 0.7rem; background: #687389; border-radius: 6px; }
+  .bars .fill b { font-size: 1.05rem; color: #fff; }
+  .bars .hl .fill { background: var(--rm); }
+  .bars .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .themes figcaption { margin-top: 1.2rem; }
+  @media (max-width: 40rem) {
+    .bars { gap: 0.9rem; }
+    .bars li { grid-template-columns: 1fr; gap: 0.3rem; }
+    .bars .lab { text-align: left; }
+    .bars .track { height: 1.7rem; }
+  }
   /* What The Key does: leads come in on the left, get worked through its
      steps, and leave for a banker. Drawn in SVG by the script below. */
   .keyflow { margin: 2.6rem 0 0; padding: clamp(1rem, 3vw, 2rem); background: #f5f5f6; border: 1px solid #e6e8ee; border-radius: 14px; }
@@ -498,13 +518,14 @@
     <section id="testing" aria-labelledby="h-test">
       <h2 id="h-test">Testing with strategists</h2>
       <p>We ran seven moderated sessions with strategy and operations users from different teams. Each person walked through the prototype and talked out loud about their real work. Our researcher moderated, and I co-facilitated, took notes and helped with synthesis. I brought updated designs into the later sessions, so some fixes were checked before the study ended.</p>
-      <ul class="stats">
-        <li><b>4/7</b>called it cleaner or more intuitive than the current page</li>
-        <li><b>7/7</b>valued the full event history</li>
-        <li><b>7/7</b>asked for the reasoning behind the system's decisions</li>
-        <li><b>6/7</b>wanted to hide or customize what they see</li>
-      </ul>
-      <p class="note">The structure held up, and the tracker was one of the most praised parts of the page. People just didn't realize they could click it.</p>
+      <p>Four of the seven called it cleaner or more intuitive than the current page, even though it shows more. The routing tracker was one of the most praised parts. People just didn't realize they could click it.</p>
+      
+      <figure class="themes">
+        <h3>Every participant wanted the page to explain why</h3>
+        <p class="sub">How many of the 7 participants raised each theme</p>
+        <ol class="bars"><li class=hl><span class="lab">Wanted the page to explain why</span><span class="track"><span class="fill" style="--v: 7"><b aria-hidden="true">7</b></span></span><span class="sr"> 7 of 7</span></li><li><span class="lab">Raised time or date context</span><span class="track"><span class="fill" style="--v: 7"><b aria-hidden="true">7</b></span></span><span class="sr"> 7 of 7</span></li><li><span class="lab">Valued the event history</span><span class="track"><span class="fill" style="--v: 7"><b aria-hidden="true">7</b></span></span><span class="sr"> 7 of 7</span></li><li><span class="lab">Wanted more detail on duplicates</span><span class="track"><span class="fill" style="--v: 6"><b aria-hidden="true">6</b></span></span><span class="sr"> 6 of 7</span></li><li><span class="lab">Wanted to control what is shown</span><span class="track"><span class="fill" style="--v: 6"><b aria-hidden="true">6</b></span></span><span class="sr"> 6 of 7</span></li><li><span class="lab">Found a label unclear or misleading</span><span class="track"><span class="fill" style="--v: 6"><b aria-hidden="true">6</b></span></span><span class="sr"> 6 of 7</span></li><li><span class="lab">Valued the routing tracker</span><span class="track"><span class="fill" style="--v: 6"><b aria-hidden="true">6</b></span></span><span class="sr"> 6 of 7</span></li><li><span class="lab">Raised empty or blank values</span><span class="track"><span class="fill" style="--v: 5"><b aria-hidden="true">5</b></span></span><span class="sr"> 5 of 7</span></li><li><span class="lab">Asked how the lead arrived</span><span class="track"><span class="fill" style="--v: 4"><b aria-hidden="true">4</b></span></span><span class="sr"> 4 of 7</span></li><li><span class="lab">Asked for a fuller lead history</span><span class="track"><span class="fill" style="--v: 4"><b aria-hidden="true">4</b></span></span><span class="sr"> 4 of 7</span></li><li><span class="lab">Felt overwhelmed at first view</span><span class="track"><span class="fill" style="--v: 2"><b aria-hidden="true">2</b></span></span><span class="sr"> 2 of 7</span></li></ol>
+        <figcaption>From our usability sessions, December 2026, 7 participants.</figcaption>
+      </figure>
     </section>
 
     <section id="changes" aria-labelledby="h-chg">
