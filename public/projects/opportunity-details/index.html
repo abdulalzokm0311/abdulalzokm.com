@@ -289,7 +289,17 @@
 
   .rec.tall video { max-width: 15rem; margin: 0 auto; }
   .ba .rec { margin: 0.45rem 0 0; }
-  .ba .a .rec video { border: 2px solid var(--rm); }
+  /* The final side is marked by its label, its size and a lift, not red,
+     which read as an error. */
+  .ba .a .tag { color: var(--ink); }
+  .ba .b .tag { color: #8a92a6; font-weight: 600; }
+  .ba .a img, .ba .a .rec video { border: 1px solid #d9dee8; box-shadow: 0 10px 28px -12px rgba(31, 36, 48, 0.28); }
+  .ba .b img { opacity: 0.85; }
+  .ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; }
+  .ends .back { margin-top: 0; }
+  .jump { margin-top: 1.4rem; }
+  .keyflow + .ov { margin-top: 2rem; }
+  .chip svg[viewBox="0 0 8 6"] { width: 12px; height: 9px; }
   .ba .rec.tall video { max-width: 14rem; margin: 0; }
   .rec video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #e3e8f0; background: #fff; }
   /* Testing themes: one bar per theme, scaled to all 7 people, so a full
@@ -367,7 +377,7 @@
   .dq p { margin: 0; }
   .dq figure { margin: 0; }
   .ba .slot { margin: 0.45rem 0 0; }
-  .ba .a .slot { border-color: var(--rm); }
+  .ba .a .slot { border-color: #d9dee8; }
   .ba img[src$="tested-panel.webp"] { width: 100%; max-width: 11rem; }
   #final > .slot { margin-top: 1.4rem; }
   #final .res { margin-top: 2.6rem; }
@@ -428,6 +438,7 @@
       <dl class="meta"><div><dt>Role</dt><dd>Lead UX/UI designer</dd></div><div><dt>Team</dt><dd>UX researcher, help on content</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Research</dt><dd>7 moderated sessions</dd></div></dl>
   </div>
       <figure class="cover"><img src="/projects/opportunity-details/cover.webp" alt="Three screens of the redesigned Opportunity Details page: a step open in the routing tracker, the full page with its summary and details panel, and the event history page" width="2400" height="1350"></figure>
+      <a class="chip jump" href="#final">View final design <svg viewBox="0 0 8 6" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 1h1v1H0zM1 2h1v1H1zM2 3h1v1H2zM3 4h2v1H3zM5 3h1v1H5zM6 2h1v1H6zM7 1h1v1H7z"/></svg></a>
 </div>
 <div class="birds" id="birds" aria-hidden="true"></div>
 </div>
@@ -437,15 +448,6 @@
 
     <section id="overview" aria-labelledby="h-over">
       <h2 id="h-over">The page</h2>
-      <div class="ov">
-        <div>
-          <p>Every time someone shows interest in a loan, a system we call The Key creates a lead and runs it through a set of automated steps. It checks for duplicates, routes the lead to a team, reaches out to the client with calls and texts, and hands it to a banker.</p>
-          <p>When that goes wrong, like a client getting called after they'd already closed, Allocation Strategists open the Opportunity Details page to work out what happened.</p>
-        </div>
-        <div>
-          <p>I led the project and owned the layout and interaction design, with help on content. I co-facilitated seven usability sessions with our researcher and helped with the synthesis.</p>
-        </div>
-      </div>
       <figure class="keyflow">
         <svg id="kf" role="img" aria-label="Incoming leads flow into The Key, which checks each one for duplicates, routes it, reaches out to the client and hands it to a banker."></svg>
         <ol class="kf-steps" aria-hidden="true">
@@ -455,12 +457,21 @@
           <li>Hands it to a banker</li>
         </ol>
       </figure>
+      <div class="ov">
+        <div>
+          <p>Every time someone shows interest in a loan, a system we call The Key creates a lead and runs it through a set of automated steps. It checks for duplicates, routes the lead to a team, reaches out to the client with calls and texts, and hands it to a banker.</p>
+          <p>When that goes wrong, like a client getting called after they'd already closed, Allocation Strategists open the Opportunity Details page to work out what happened.</p>
+        </div>
+        <div>
+          <p>I led the project and owned the layout and interaction design, with help on content. I co-facilitated seven usability sessions with our researcher and helped with the synthesis.</p>
+        </div>
+      </div>
     </section>
 
     <section id="problem" aria-labelledby="h-prob">
       <h2 id="h-prob">The problem</h2>
       <p>Strategists come here to find out what happened to a loan and why. The page only shows what the system knows, so every investigation starts with piecing the story together by hand.</p>
-      <figure class="rec"><video src="/projects/opportunity-details/current.mp4" poster="/projects/opportunity-details/current.jpg" width="1440" height="888" muted playsinline loop autoplay controls preload="metadata" aria-label="Screen recording of the current Opportunity Details page: a grid of cards full of fields"></video></figure>
+      <figure class="rec"><video src="/projects/opportunity-details/current.mp4" poster="/projects/opportunity-details/current.jpg" width="1440" height="888" muted playsinline loop autoplay preload="metadata" aria-label="Screen recording of the current Opportunity Details page: a grid of cards full of fields"></video><figcaption>The old design.</figcaption></figure>
       <ul class="issues">
         <li>The top of the page is internal IDs nobody reads.</li>
         <li>To see what happened in what order, you have to leave the page.</li>
@@ -474,7 +485,7 @@
       <ol class="journey five">
         <li><h3>Current page</h3><p>Looked at how it's organized and where it falls short</p></li>
         <li><h3>PM's concept</h3><p>Set the direction for the content</p></li>
-        <li><h3>Layout</h3><p>Built the structure and prototype</p></li>
+        <li><h3>Layout</h3><p>Iterated in Claude, going back and forth with Figma to build the structure and prototype</p></li>
         <li><h3>Testing</h3><p>7 moderated sessions, December 9 to 14</p></li>
         <li><h3>Final design</h3><p>Fixed what testing found</p></li>
       </ol>
@@ -484,7 +495,7 @@
       <h2 id="h-start">Where I started</h2>
       <p>The PM's concept set the direction. The page should explain itself, walking through each step the lead went through and why it happened.</p>
       <p>I kept that idea and changed the structure. The concept was one long scroll, so reaching the step you cared about meant reading past every step before it. Strategists usually come with one question, like why a lead was flagged as a duplicate.</p>
-      <figure class="rec"><video src="/projects/opportunity-details/pm-concept.mp4" poster="/projects/opportunity-details/pm-concept.jpg" width="1440" height="888" muted playsinline loop autoplay controls preload="metadata" aria-label="Screen recording of the PM's concept: every step of the lead in one long scroll"></video></figure>
+      <figure class="rec"><video src="/projects/opportunity-details/pm-concept.mp4" poster="/projects/opportunity-details/pm-concept.jpg" width="1440" height="888" muted playsinline loop autoplay preload="metadata" aria-label="Screen recording of the PM's concept: every step of the lead in one long scroll"></video></figure>
     </section>
 
     <section id="decisions" aria-labelledby="h-dec">
@@ -503,7 +514,7 @@
           <div class="z sub" data-z="history"><span>Event history, its own page</span></div>
         </div>
       </div>
-      <figure class="rec"><video src="/projects/opportunity-details/tested.mp4" poster="/projects/opportunity-details/tested.jpg" width="1440" height="892" muted playsinline loop autoplay controls preload="metadata" aria-label="Screen recording of the design we tested: summary at the top, routing tracker on the left, step details in the middle and the details panel on the right"></video></figure>
+      <figure class="rec"><video src="/projects/opportunity-details/tested.mp4" poster="/projects/opportunity-details/tested.jpg" width="1440" height="892" muted playsinline loop autoplay preload="metadata" aria-label="Screen recording of the design we tested: summary at the top, routing tracker on the left, step details in the middle and the details panel on the right"></video></figure>
       
       <div class="dq">
         <div><h3>Built around the lead's journey</h3><p>Every lead goes through the same steps: created, checked, routed, contacted and assigned. Most investigations come down to finding the step where something went wrong. The current page grouped fields by data type, so one answer meant pulling from three or four cards. Organized by step, each answer lives in one place.</p></div>
@@ -511,7 +522,7 @@
       </div>
       <div class="dq alt">
         <div><h3>The tracker is the navigation</h3><p>Clicking a step opens it in the main area, and the whole journey stays on the left so you never lose your place. Each step shows its result and status, so you can spot trouble without clicking. Steps run newest first, because the latest one is usually where the question is.</p></div>
-        <figure class="rec"><video src="/projects/opportunity-details/tracker-nav.mp4" poster="/projects/opportunity-details/tracker-nav.jpg" width="1440" height="830" muted playsinline loop autoplay controls preload="metadata" aria-label="Screen recording: clicking steps in the routing tracker opens each one in the main area"></video></figure>
+        <figure class="rec"><video src="/projects/opportunity-details/tracker-nav.mp4" poster="/projects/opportunity-details/tracker-nav.jpg" width="1440" height="830" muted playsinline loop autoplay preload="metadata" aria-label="Screen recording: clicking steps in the routing tracker opens each one in the main area"></video></figure>
       </div>
       <div class="dq">
         <div><h3>A summary at the top</h3><p>The current page opens with IDs. Now it opens with the loan number, since that's how strategists find a lead, then its status, where it was routed, whether it's a duplicate and who owns it. Beside that, a short written summary covers outreach, how the client responded and what's missing. For a lot of questions that's the whole answer.</p></div>
@@ -519,7 +530,7 @@
       </div>
       <div class="dq alt">
         <div><h3>Details in a side panel</h3><p>Loan and client details don't belong to any one step. They're the reasons behind several. In a tab you'd keep flipping back to them, so they sit in a panel beside whatever step you're reading. Fields are grouped by topic, each group collapses, and "No" and N/A values are hidden so the ones that matter stand out.</p></div>
-        <figure class="rec tall"><video src="/projects/opportunity-details/details-panel.mp4" poster="/projects/opportunity-details/details-panel.jpg" width="600" height="1484" muted playsinline loop autoplay controls preload="metadata" aria-label="Screen recording: collapsing a group in the details panel, then showing the 23 fields that are No or blank"></video></figure>
+        <figure class="rec tall"><video src="/projects/opportunity-details/details-panel.mp4" poster="/projects/opportunity-details/details-panel.jpg" width="600" height="1484" muted playsinline loop autoplay preload="metadata" aria-label="Screen recording: collapsing a group in the details panel, then showing the 23 fields that are No or blank"></video></figure>
       </div>
     </section>
 
@@ -543,7 +554,7 @@
         <p>Most people read the overview first. In the tested design the key details were plain rows and the summary sat off to the side. I broke the details out into cards you can scan at a glance and moved the summary up, so it's clearly where the page starts.</p>
         <div class="ba">
           <div class="b"><span class="tag">Tested</span><figure><img src="/projects/opportunity-details/tested-overview.webp" alt="Tested design: the loan number and key details as plain rows, with the written summary off to the right" width="1037" height="233" loading="lazy"></figure></div>
-          <div class="a"><span class="tag">Final</span><figure><img src="/projects/opportunity-details/final-overview.webp" alt="Final design: the loan number and status above a card of key details, with the summary laid out as labelled rows beside them" width="1626" height="544" loading="lazy"></figure></div>
+          <div class="a"><span class="tag">Final design</span><figure><img src="/projects/opportunity-details/final-overview.webp" alt="Final design: the loan number and status above a card of key details, with the summary laid out as labelled rows beside them" width="1626" height="544" loading="lazy"></figure></div>
         </div>
       </div>
       <div class="dec">
@@ -551,7 +562,7 @@
         <p>The tracker was a separate card with a checkmark on every step, so people read it as a list of finished steps and never tried clicking it. I removed the checkmarks, connected it to the main content and made the selected step obvious.</p>
         <div class="ba">
           <div class="b"><span class="tag">Tested</span><figure><img src="/projects/opportunity-details/tested-tracker.webp" alt="Tested design: the routing tracker as its own card with a checkmark on each step, beside the treatment strategy" width="1037" height="586" loading="lazy"></figure></div>
-          <div class="a"><span class="tag">Final</span><figure class="rec"><video src="/projects/opportunity-details/final-tracker.mp4" poster="/projects/opportunity-details/final-tracker.jpg" width="1440" height="892" muted playsinline loop autoplay controls preload="metadata" aria-label="Final design: clicking steps in the tracker, now joined to the main content, with the selected step clearly marked"></video></figure></div>
+          <div class="a"><span class="tag">Final design</span><figure class="rec"><video src="/projects/opportunity-details/final-tracker.mp4" poster="/projects/opportunity-details/final-tracker.jpg" width="1440" height="892" muted playsinline loop autoplay preload="metadata" aria-label="Final design: clicking steps in the tracker, now joined to the main content, with the selected step clearly marked"></video></figure></div>
         </div>
       </div>
       <div class="dec">
@@ -559,7 +570,7 @@
         <p>All seven people valued the full history, and for some it's their main tool. The modal squeezed a dense table into a small space and made it feel like a side trip. A full page gives it room for filters and long histories.</p>
         <div class="ba">
           <div class="b"><span class="tag">Tested</span><figure><img src="/projects/opportunity-details/tested-history.webp" alt="Tested design: event history in a modal over the darkened page, with filters above a dense table of events" width="1600" height="1391" loading="lazy"></figure></div>
-          <div class="a"><span class="tag">Final</span><figure class="rec"><video src="/projects/opportunity-details/final-history.mp4" poster="/projects/opportunity-details/final-history.jpg" width="1440" height="892" muted playsinline loop autoplay controls preload="metadata" aria-label="Final design: opening the full event history as its own page, with filters above the table"></video></figure></div>
+          <div class="a"><span class="tag">Final design</span><figure class="rec"><video src="/projects/opportunity-details/final-history.mp4" poster="/projects/opportunity-details/final-history.jpg" width="1440" height="892" muted playsinline loop autoplay preload="metadata" aria-label="Final design: opening the full event history as its own page, with filters above the table"></video></figure></div>
         </div>
       </div>
       <div class="dec">
@@ -567,7 +578,7 @@
         <p>Hiding "No" and N/A fields split people. Some liked the cleaner panel. Others said a "No" is still information. So each person can now show or hide them.</p>
         <div class="ba">
           <div class="b"><span class="tag">Tested</span><figure><img src="/projects/opportunity-details/tested-panel.webp" alt="Tested design: the details panel with grouped fields and a link to show 23 hidden fields" width="370" height="1028" loading="lazy"></figure></div>
-          <div class="a"><span class="tag">Final</span><figure class="rec tall"><video src="/projects/opportunity-details/final-toggle.mp4" poster="/projects/opportunity-details/final-toggle.jpg" width="560" height="1528" muted playsinline loop autoplay controls preload="metadata" aria-label="Final design: the toggle in the details panel showing and hiding the fields that are No or blank"></video></figure></div>
+          <div class="a"><span class="tag">Final design</span><figure class="rec tall"><video src="/projects/opportunity-details/final-toggle.mp4" poster="/projects/opportunity-details/final-toggle.jpg" width="560" height="1528" muted playsinline loop autoplay preload="metadata" aria-label="Final design: the toggle in the details panel showing and hiding the fields that are No or blank"></video></figure></div>
         </div>
       </div>
       <p class="also">There were also lots of smaller fixes to labels, dates, filters and empty states.</p>
@@ -575,7 +586,7 @@
 
     <section id="final" aria-labelledby="h-final">
       <h2 id="h-final">Final design</h2>
-      <figure class="rec"><video src="/projects/opportunity-details/final-full.mp4" poster="/projects/opportunity-details/final-full.jpg" width="1440" height="892" muted playsinline loop autoplay controls preload="metadata" aria-label="Screen recording of the final design: the summary, the routing tracker opening each step, the details panel and the full event history page"></video></figure>
+      <figure class="rec"><video src="/projects/opportunity-details/final-full.mp4" poster="/projects/opportunity-details/final-full.jpg" width="1440" height="892" muted playsinline loop autoplay preload="metadata" aria-label="Screen recording of the final design: the summary, the routing tracker opening each step, the details panel and the full event history page"></video></figure>
       <h3 class="res">How it did in testing</h3>
       <p>The layout held up with the strategists we tested it with. These come from our seven sessions with the tested design, which the final design builds on.</p>
       <ul class="stats">
@@ -594,7 +605,10 @@
       <h3>What I'd do next</h3>
       <p>Test with newer strategists, since everyone we talked to was experienced. And add a few timed tasks, so we could measure the difference against the current page instead of relying on what people said.</p>
       <p class="note">We didn't run timed tasks, so there are no task metrics here. The percentages come from our seven sessions.</p>
-      <a class="chip back" href="/#work"><svg viewBox="0 0 6 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h1v1H4zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v2H1zM2 5h1v1H2zM3 6h1v1H3zM4 7h1v1H4z"/></svg> All projects</a>
+      <div class="ends">
+        <a class="chip back" href="/#work"><svg viewBox="0 0 6 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h1v1H4zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v2H1zM2 5h1v1H2zM3 6h1v1H3zM4 7h1v1H4z"/></svg> All projects</a>
+        <a class="chip back up" href="#top"><svg viewBox="0 0 8 6" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 4h1v1H0zM1 3h1v1H1zM2 2h1v1H2zM3 1h2v1H3zM5 2h1v1H5zM6 3h1v1H6zM7 4h1v1H7z"/></svg> Go back up</a>
+      </div>
     </section>
 
 </main>
@@ -1028,9 +1042,9 @@
   var RBC = { c: ["#a9c4e6", "#93b3dd", "#bdd3ee", "#f4e2a4", "#ecd48a"], e: "#4a5a78" };
   var PALS = {
     "rbc-business-cards": RBC, "rbc-partnership-hub": RBC,
-    "opportunity-details": { c: ["#d72b37", "#e85a62", "#f29aa0", "#fbd5d8", "#ffffff"], e: "#8a1a23" },
     "westjet": { c: ["#a7bed0", "#9cc6c9", "#bccfdd", "#8fb0c4"], e: "#3d5260" },
-    "roomin": { c: ["#a6d4cc", "#8fc5bb", "#c4e3dc", "#b2d6d0"], e: "#3e5a56" }
+    "roomin": { c: ["#a6d4cc", "#8fc5bb", "#c4e3dc", "#b2d6d0"], e: "#3e5a56" },
+    "opportunity-details": { c: ["#d72b37", "#e85a62", "#f29aa0", "#fbd5d8", "#ffffff"], e: "#8a1a23" }
   };
   var SITE = { c: ["#adbcdc", "#9fb0d3", "#b9c6e2"], e: "#3a3f4b" };
   var COLORS = SITE.c, EDGE = SITE.e;
