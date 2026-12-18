@@ -777,5 +777,29 @@
   addEventListener("pageshow", function (e) { if (e.persisted) clear(); });
 })();
 </script>
+<style>
+  /* Safari draws its own dimmed overlay and play button on a muted autoplay
+     video when it won't autoplay (Low Power Mode, auto-play turned off, or
+     reduced motion pausing it). Videos here have no controls, so hide them
+     and let the poster show. */
+  video:not([controls])::-webkit-media-controls { display: none !important; }
+  video:not([controls])::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+  video:not([controls])::-webkit-media-controls-overlay-play-button { display: none !important; }
+</style>
+<script>
+  /* If Safari held back autoplay, try again on the first tap, click or key,
+     which counts as a user gesture. Videos that never started only. */
+  (function () {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var vids = [].slice.call(document.querySelectorAll("video[autoplay]"));
+    if (!vids.length) return;
+    function kick() {
+      vids.forEach(function (v) {
+        if (v.paused && v.played.length === 0) { v.muted = true; var p = v.play(); if (p) p.catch(function () {}); }
+      });
+    }
+    ["pointerdown", "touchstart", "keydown"].forEach(function (e) { addEventListener(e, kick, { once: true, passive: true }); });
+  })();
+</script>
 </body>
 </html>
