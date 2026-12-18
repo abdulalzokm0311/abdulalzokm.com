@@ -470,8 +470,11 @@
   /* The image leads: wider than the text and taller than it, with the text
      block starting on the same top line. */
   @media (min-width: 60rem) {
-    .proj { grid-template-columns: 1fr 1.4fr; align-items: center; gap: clamp(2.5rem, 5vw, 5rem); }
-    .proj-side.case-art { aspect-ratio: 3 / 2; min-height: 0; align-self: stretch; }
+    /* minmax(0, ...) and align-self: start keep every picture at the same
+       width and an exact 3:2. With stretch, Safari sized each picture from
+       the height of the text beside it, so no two cards matched. */
+    .proj { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: clamp(2.5rem, 5vw, 5rem); }
+    .proj-side.case-art { aspect-ratio: 3 / 2; min-height: 0; align-self: start; }
     .proj-text { align-self: start; }
   }
 
