@@ -371,7 +371,8 @@
   .z.sub { min-height: 3rem; border: 1px solid #e3e8f0; background: #fff; }
   .z.on { background: var(--rm); color: #fff; }
 
-  .dq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-top: 3.5rem; }
+  .dq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; margin-top: 3.5rem; }
+  .dq.mid { align-items: center; }
   .dq.alt > div { order: 2; }
   .dq.alt { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
   .dq p { margin: 0; }
@@ -528,7 +529,7 @@
         <div><h3>A summary at the top</h3><p>The current page opens with IDs. Now it opens with the loan number, since that's how strategists find a lead, then its status, where it was routed, whether it's a duplicate and who owns it. Beside that, a short written summary covers outreach, how the client responded and what's missing. For a lot of questions that's the whole answer.</p></div>
         <figure><img src="/projects/opportunity-details/tested-summary.webp" alt="The header: loan number and status, the key facts, and a short written summary beside them" width="1270" height="651" loading="lazy"></figure>
       </div>
-      <div class="dq alt">
+      <div class="dq alt mid">
         <div><h3>Details in a side panel</h3><p>Loan and client details don't belong to any one step. They're the reasons behind several. In a tab you'd keep flipping back to them, so they sit in a panel beside whatever step you're reading. Fields are grouped by topic, each group collapses, and "No" and N/A values are hidden so the ones that matter stand out.</p></div>
         <figure class="rec tall"><video src="/projects/opportunity-details/details-panel.mp4" poster="/projects/opportunity-details/details-panel.jpg" width="600" height="1484" muted playsinline loop autoplay preload="metadata" aria-label="Screen recording: collapsing a group in the details panel, then showing the 23 fields that are No or blank"></video></figure>
       </div>
